@@ -9,16 +9,25 @@ React Native + Expo（TypeScript）で作った、iOS アプリ開発の入門�
 
 ## 動かす
 
-Xcode は不要です。
+Xcode は不要です。Expo のアカウント（無料）が要ります。
 
-1. iPhone に App Store から「Expo Go」を入れる
-2. このフォルダで開発サーバーを起動する
+1. 依存を入れて、Mac で Expo にログインする
+
+   ```bash
+   npm install
+   npx expo login
+   ```
+
+2. iPhone に App Store から「Expo Go」を入れ、Mac と同じアカウントでログインする
+3. このフォルダで開発サーバーを起動する
 
    ```bash
    npx expo start
    ```
 
-3. ターミナルに出た QR コードを iPhone のカメラで読む（Mac と同じ Wi-Fi につないでおく）
+4. ターミナルに出た QR コードを iPhone のカメラで読む（Mac と同じ Wi-Fi につないでおく）
+
+Expo Go が開けるのは、その時点の最新の Expo SDK のプロジェクトだけです。このデモは SDK 58 です。
 
 iPhone が手元にないときは、ブラウザで動かせます。
 
