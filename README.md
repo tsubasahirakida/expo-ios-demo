@@ -1,56 +1,71 @@
-# Welcome to your Expo app 👋
+# expo-ios-demo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native + Expo（TypeScript）で作った、iOS アプリ開発の入門用デモです。メモアプリの形で、モバイル開発の基本を一通り触れます。
 
-## Get started
+- 一覧と追加（`FlatList`、`TextInput`、`Pressable`）
+- 端末への保存（AsyncStorage。アプリを閉じてもメモが残る）
+- 画面遷移（タブ2つと、その上に積まれる詳細画面）
+- 外部 API の取得（`fetch`、引っ張って更新）
 
-1. Install dependencies
+## 動かす
 
-   ```bash
-   npm install
-   ```
+Xcode は不要です。
 
-2. Start the app
+1. iPhone に App Store から「Expo Go」を入れる
+2. このフォルダで開発サーバーを起動する
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. ターミナルに出た QR コードを iPhone のカメラで読む（Mac と同じ Wi-Fi につないでおく）
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+iPhone が手元にないときは、ブラウザで動かせます。
 
 ```bash
-npm run reset-project
+npm run web
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+ファイルを保存すると、iPhone やブラウザの画面にすぐ反映されます。
 
-### Other setup steps
+## ファイルの読み方
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+`src/app/` の中のファイルがそのまま画面になります（Next.js の App Router と同じ考え方）。
 
-## Learn more
+| ファイル | 役割 |
+|---|---|
+| `src/app/_layout.tsx` | アプリ全体の土台。画面を積み重ねる `Stack` と、メモのデータを配る `MemoProvider` を置く |
+| `src/app/(tabs)/_layout.tsx` | 画面下のタブ |
+| `src/app/(tabs)/index.tsx` | メモ一覧と追加（1つ目のタブ） |
+| `src/app/(tabs)/explore.tsx` | GitHub の API から一覧を取得（2つ目のタブ） |
+| `src/app/memo/[id].tsx` | メモの詳細、編集、削除 |
+| `src/lib/memo-store.tsx` | メモの状態と端末への保存 |
+| `src/components/app-tabs.tsx` | タブの中身（iOS / Android 用）。`.web.tsx` はブラウザ用 |
 
-To learn more about developing your project with Expo, look at the following resources:
+読む順番は `index.tsx` → `memo-store.tsx` → `memo/[id].tsx` → `explore.tsx` がおすすめです。
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Web（React）との違い
 
-## Join the community
+| Web | React Native |
+|---|---|
+| `<div>` | `<View>` |
+| `<p>` `<span>` | `<Text>`（文字は必ず `<Text>` の中に書く） |
+| `<input>` + `onChange` | `<TextInput>` + `onChangeText` |
+| `<button>` + `onClick` | `<Pressable>` + `onPress` |
+| CSS ファイル、className | `StyleSheet.create` と `style` |
+| `localStorage` | AsyncStorage（非同期） |
+| ページ全体がスクロールする | `ScrollView` や `FlatList` の中だけスクロールする |
 
-Join our community of developers creating universal apps.
+レイアウトは最初から Flexbox で、`flexDirection` の初期値が `column`（縦並び）です。
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 試しに変えてみる
+
+- `src/app/(tabs)/index.tsx` の「メモを追加」の文言を変える
+- `src/app/(tabs)/explore.tsx` の `API_URL` を別の組織（`orgs/facebook` など）に変える
+- `src/constants/theme.ts` の色を変える
+
+## この先
+
+- シミュレータで動かす: Xcode を入れてから `npm run ios`
+- 自分の iPhone に単体のアプリとして入れる、App Store に出す: [EAS Build](https://docs.expo.dev/build/introduction/) と Apple Developer Program（年 99 ドル）
+- 公式チュートリアル: https://docs.expo.dev/tutorial/introduction/
