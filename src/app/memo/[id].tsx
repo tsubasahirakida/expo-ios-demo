@@ -12,14 +12,14 @@ export default function MemoDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const theme = useTheme();
-  const { memos, loaded, updateMemo, deleteMemo } = useMemos();
+  const { memos, loaded, loadFailed, updateMemo, deleteMemo } = useMemos();
   const memo = memos.find((item) => item.id === id);
 
   if (!memo) {
     return (
       <ThemedView style={styles.notFound}>
         <ThemedText themeColor="textSecondary">
-          {loaded ? 'メモが見つかりません' : '読み込み中…'}
+          {loaded || loadFailed ? 'メモが見つかりません' : '読み込み中…'}
         </ThemedText>
       </ThemedView>
     );

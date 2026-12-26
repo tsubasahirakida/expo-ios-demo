@@ -10,8 +10,10 @@ export type Memo = {
 
 type MemoStore = {
   memos: Memo[];
-  /** 端末からの読み込みが終わるまで false */
+  /** 端末からの読み込みが成功するまで false */
   loaded: boolean;
+  /** 端末からの読み込みに失敗したら true */
+  loadFailed: boolean;
   addMemo: (title: string) => void;
   updateMemo: (id: string, changes: Partial<Pick<Memo, 'title' | 'body'>>) => void;
   deleteMemo: (id: string) => void;
@@ -25,18 +27,26 @@ const MemoContext = createContext<MemoStore | null>(null);
 export function MemoProvider({ children }: { children: ReactNode }) {
   const [memos, setMemos] = useState<Memo[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // 起動時に1回、端末に保存してあるメモを読み込む。
   useEffect(() => {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((raw) => {
-        if (raw) setMemos(JSON.parse(raw) as Memo[]);
+        const saved = raw ? (JSON.parse(raw) as Memo[]) : [];
+        // 読み込みが終わる前に追加されたメモを消さないよう、その後ろにつなぐ。
+        setMemos((current) => [...current, ...saved]);
+        setLoaded(true);
       })
-      .catch((error) => console.warn('メモの読み込みに失敗しました', error))
-      .finally(() => setLoaded(true));
+      .catch((error) => {
+        // 失敗したときは loaded を true にしない。true にすると、下の保存の処理が
+        // 端末に残っているメモを今の（空の）配列で上書きしてしまう。
+        console.warn('メモの読み込みに失敗しました', error);
+        setLoadFailed(true);
+      });
   }, []);
 
-  // メモが変わるたびに端末へ書き戻す。読み込み前に空配列で上書きしないよう loaded を待つ。
+  // メモが変わるたびに端末へ書き戻す。読み込みが成功するまでは書かない。
   useEffect(() => {
     if (!loaded) return;
     AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(memos)).catch((error) =>
@@ -47,6 +57,7 @@ export function MemoProvider({ children }: { children: ReactNode }) {
   const store: MemoStore = {
     memos,
     loaded,
+    loadFailed,
     addMemo: (title) => {
       const memo: Memo = {
         id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,

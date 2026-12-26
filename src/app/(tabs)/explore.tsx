@@ -32,7 +32,8 @@ export default function ApiScreen() {
       setStatus('ready');
     } catch (error) {
       console.warn('リポジトリ一覧の取得に失敗しました', error);
-      setStatus('error');
+      // すでに一覧を表示しているとき（引っ張って更新の失敗）は、一覧を消さずに残す。
+      setStatus((current) => (current === 'ready' ? 'ready' : 'error'));
     }
   };
 

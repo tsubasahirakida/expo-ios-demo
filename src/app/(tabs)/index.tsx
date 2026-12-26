@@ -11,7 +11,7 @@ import { useMemos } from '@/lib/memo-store';
 
 export default function MemoListScreen() {
   const theme = useTheme();
-  const { memos, loaded, addMemo } = useMemos();
+  const { memos, loaded, loadFailed, addMemo } = useMemos();
   const [draft, setDraft] = useState('');
 
   const submit = () => {
@@ -75,7 +75,11 @@ export default function MemoListScreen() {
           )}
           ListEmptyComponent={
             <ThemedText themeColor="textSecondary" style={styles.empty}>
-              {loaded ? 'メモはまだありません' : '読み込み中…'}
+              {loadFailed
+                ? '保存したメモを読み込めませんでした'
+                : loaded
+                  ? 'メモはまだありません'
+                  : '読み込み中…'}
             </ThemedText>
           }
         />
