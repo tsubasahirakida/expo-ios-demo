@@ -35,7 +35,11 @@ export function MemoProvider({ children }: { children: ReactNode }) {
       .then((raw) => {
         const saved = raw ? (JSON.parse(raw) as Memo[]) : [];
         // 読み込みが終わる前に追加されたメモを消さないよう、その後ろにつなぐ。
-        setMemos((current) => [...current, ...saved]);
+        // この処理が2回動いても重複しないよう、すでにある id は足さない。
+        setMemos((current) => {
+          const ids = new Set(current.map((memo) => memo.id));
+          return [...current, ...saved.filter((memo) => !ids.has(memo.id))];
+        });
         setLoaded(true);
       })
       .catch((error) => {
