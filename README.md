@@ -27,7 +27,7 @@ Xcode は不要です。Expo のアカウント（無料）が要ります。
 
 4. ターミナルに出た QR コードを iPhone のカメラで読む（Mac と同じ Wi-Fi につないでおく）
 
-Expo Go が開けるのは、その時点の最新の Expo SDK のプロジェクトだけです。このデモは SDK 58 です。
+Expo Go が開けるのは、その時点の最新の Expo SDK のプロジェクトだけです。このデモは SDK 58（2026年12月時点）のままで、SDK 59 以降には更新しません。App Store の Expo Go が新しい SDK に上がったあとは、そのままでは iPhone で開けません。自分で SDK を上げるか（SDK 59 なら `npx expo install expo@^59.0.0 --fix`）、下の Web 版で動かしてください。
 
 iPhone が手元にないときは、ブラウザで動かせます。
 
