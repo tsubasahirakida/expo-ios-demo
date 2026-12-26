@@ -80,22 +80,26 @@ export default function ApiScreen() {
             onRefresh={refresh}
             renderItem={({ item }) => (
               <ExternalLink href={item.html_url as `https://${string}`} asChild>
-                <Pressable style={({ pressed }) => pressed && styles.pressed}>
-                  <ThemedView type="backgroundElement" style={styles.row}>
-                    <ThemedView type="backgroundElement" style={styles.rowHeader}>
-                      <ThemedText style={styles.repoName} numberOfLines={1}>
-                        {item.name}
-                      </ThemedText>
-                      <ThemedText type="small" themeColor="textSecondary">
-                        ★ {item.stargazers_count.toLocaleString()}
-                      </ThemedText>
+                <Pressable>
+                  {({ pressed }) => (
+                    <ThemedView
+                      type="backgroundElement"
+                      style={[styles.row, pressed && styles.pressed]}>
+                      <ThemedView type="backgroundElement" style={styles.rowHeader}>
+                        <ThemedText style={styles.repoName} numberOfLines={1}>
+                          {item.name}
+                        </ThemedText>
+                        <ThemedText type="small" themeColor="textSecondary">
+                          ★ {item.stargazers_count.toLocaleString()}
+                        </ThemedText>
+                      </ThemedView>
+                      {item.description && (
+                        <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
+                          {item.description}
+                        </ThemedText>
+                      )}
                     </ThemedView>
-                    {item.description && (
-                      <ThemedText type="small" themeColor="textSecondary" numberOfLines={2}>
-                        {item.description}
-                      </ThemedText>
-                    )}
-                  </ThemedView>
+                  )}
                 </Pressable>
               </ExternalLink>
             )}

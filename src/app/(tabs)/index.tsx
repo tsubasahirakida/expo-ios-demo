@@ -23,7 +23,7 @@ export default function MemoListScreen() {
 
   return (
     <ThemedView style={styles.container}>
-      {/* SafeAreaView はノッチやホームバーに中身が隠れないよう余白を取る */}
+      {/* SafeAreaView はノッチなどに中身が隠れないよう余白を取る。下はタブバーがあるので edges から外している */}
       <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right']}>
         <ThemedText type="subtitle">メモ</ThemedText>
 
@@ -58,13 +58,18 @@ export default function MemoListScreen() {
           keyboardShouldPersistTaps="handled"
           renderItem={({ item }) => (
             <Link href={{ pathname: '/memo/[id]', params: { id: item.id } }} asChild>
-              <Pressable style={({ pressed }) => pressed && styles.pressed}>
-                <ThemedView type="backgroundElement" style={styles.row}>
-                  <ThemedText numberOfLines={1}>{item.title}</ThemedText>
-                  <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
-                    {item.body || new Date(item.createdAt).toLocaleString('ja-JP')}
-                  </ThemedText>
-                </ThemedView>
+              {/* asChild の中では Pressable の style に関数を渡せないので、子を関数にして pressed を受け取る */}
+              <Pressable>
+                {({ pressed }) => (
+                  <ThemedView
+                    type="backgroundElement"
+                    style={[styles.row, pressed && styles.pressed]}>
+                    <ThemedText numberOfLines={1}>{item.title}</ThemedText>
+                    <ThemedText type="small" themeColor="textSecondary" numberOfLines={1}>
+                      {item.body || new Date(item.createdAt).toLocaleString('ja-JP')}
+                    </ThemedText>
+                  </ThemedView>
+                )}
               </Pressable>
             </Link>
           )}
